@@ -5,7 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Darren Lincoln · Computer Engineering Student</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
 
     body {
       background-color: #f0ede8;
@@ -17,6 +26,13 @@
       justify-content: center;
     }
 
+    /* PERBAIKAN UTAMA: batasi semua gambar agar tidak memaksa halaman melebar */
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
     .portfolio {
       max-width: 1000px;
       width: 100%;
@@ -24,6 +40,7 @@
       border: 2px solid #b3a99c;
       box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.08);
       padding: 2rem 2.2rem;
+      overflow: hidden; /* cegah anak elemen meluber */
     }
 
     h1 {
@@ -69,7 +86,9 @@
       text-underline-offset: 4px;
     }
 
-    a:hover { background-color: #f0ede8; }
+    a:hover {
+      background-color: #f0ede8;
+    }
 
     /* --- HEADER + FOTO PROFIL --- */
     .header {
@@ -156,6 +175,8 @@
       transition: 0.1s ease;
       display: flex;
       flex-direction: column;
+      min-width: 0; /* penting agar tidak melebar */
+      word-wrap: break-word;
     }
 
     .project-card:hover {
@@ -204,10 +225,22 @@
       border-left: 6px solid #b3a99c;
       padding: 1.2rem 1.5rem;
       margin: 1.2rem 0;
+      min-width: 0;
+      word-wrap: break-word;
     }
 
-    .exp-title { font-weight: 700; font-size: 1.2rem; color: #1e3a3f; }
-    .exp-meta { font-size: 0.95rem; color: #5e5b55; margin: 0.2rem 0 0.8rem 0; font-style: italic; }
+    .exp-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #1e3a3f;
+    }
+
+    .exp-meta {
+      font-size: 0.95rem;
+      color: #5e5b55;
+      margin: 0.2rem 0 0.8rem 0;
+      font-style: italic;
+    }
 
     .footer-note {
       margin-top: 2.5rem;
@@ -228,6 +261,8 @@
       flex-wrap: wrap;
       gap: 1.5rem;
       align-items: center;
+      min-width: 0;
+      word-wrap: break-word;
     }
 
     .media-block img {
@@ -244,11 +279,37 @@
       min-width: 220px;
     }
 
+    /* Gambar screenshot mobile di dalam kartu proyek */
+    .project-card img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      margin-top: 0.6rem;
+      margin-bottom: 0.8rem;
+      border: 2px solid #b3a99c;
+      box-shadow: 4px 4px 0 #d6cfc4;
+      background: #fff;
+    }
+
+    pre, code {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
     @media (max-width: 600px) {
-      .portfolio { padding: 1.5rem; }
-      h1 { font-size: 2.2rem; }
-      .header { flex-direction: column; }
-      .profile-photo { width: 110px; height: 110px; }
+      .portfolio {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 2.2rem;
+      }
+      .header {
+        flex-direction: column;
+      }
+      .profile-photo {
+        width: 110px;
+        height: 110px;
+      }
     }
   </style>
 </head>
@@ -262,7 +323,7 @@
         <h1>Darren Lincoln</h1>
         <p class="subhead">Mahasiswa Teknik Komputer · Mobile &amp; Embedded Systems · Deep Learning</p>
         <div class="contact-row">
-          <span>🖂 darkaylin0507@gmail.com</span>
+          <span>📧 darkaylin0507@gmail.com</span>
           <span>📱 +62 878-8675-9587</span>
           <span>📍 Jakarta Utara, Indonesia</span>
         </div>
@@ -294,19 +355,21 @@
 
     <!-- PROJECTS -->
     <h2>📁 Proyek</h2>
-    <div class="project-card">
-      <div class="project-title">RemindSphere</div>
+    <div class="project-grid">
+
+      <!-- RemindSphere + screenshot mobile -->
+      <div class="project-card">
+        <div class="project-title">RemindSphere</div>
         <div class="project-tech">Kotlin · Jetpack Compose · MVVM · Supabase</div>
-          <p class="project-desc">
+        <p class="project-desc">
           Aplikasi pengingat pribadi berbasis Android dengan exact alarm, geofence, dan manajemen catatan.
           Fitur: CRUD notes, offline-first sync, notifikasi interaktif, dan UI Material 3.
-          </p>
-        <img src="remindsphere-mobile.jpg" alt="Tampilan layar mobile RemindSphere"
-             style="width:100%; margin-top:0.6rem; margin-bottom:0.8rem; border:2px solid #b3a99c; box-shadow:4px 4px 0 #d6cfc4;">
+        </p>
+        <img src="remindsphere-mobile.jpg" alt="Tampilan layar mobile RemindSphere">
         <div class="project-link"><a href="https://github.com/Coppelpong/RemindSphere">GitHub →</a></div>
       </div>
 
-      <!-- PROJECT IHSG + FOTO CODE -->
+      <!-- IHSG + foto code -->
       <div class="project-card">
         <div class="project-title">IHSG Forecasting</div>
         <div class="project-tech">PyTorch · GRU · IndoBERT · Cross-Attention</div>
@@ -315,14 +378,15 @@
           Pipeline end-to-end: 19 fitur teknis, sentimen IndoBERT, 5-fold TimeSeriesSplit.
           MAPE 1,78% setelah Dynamic Calibration.
         </p>
-        <img src="riset-ihsg.jpg" alt="Foto code riset prediksi IHSG"
-             style="width:100%; margin-top:0.8rem; border:2px solid #b3a99c; box-shadow:4px 4px 0 #d6cfc4;">
+        <img src="riset-ihsg.jpg" alt="Foto code riset prediksi IHSG">
         <div class="project-link"><span>Manuscript (belum dipublikasi)</span></div>
       </div>
+
     </div>
 
     <!-- ORGANISASI -->
     <h2>💼 Pengalaman Organisasi</h2>
+
     <div class="exp-item">
       <div class="exp-title">Student Welfare Staff</div>
       <div class="exp-meta">Association of Computer Engineering Students (ACES) · Jan 2024 – Dec 2024</div>
@@ -332,6 +396,7 @@
         Berpartisipasi dalam 4 rapat koordinasi mingguan untuk persiapan Campus Open House ACES.
       </p>
     </div>
+
     <div class="exp-item">
       <div class="exp-title">Member</div>
       <div class="exp-meta">UMN Robotic Club (URC) · Sep 2023 – Jun 2024</div>
