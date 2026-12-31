@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Darren Lincoln · Computer Engineering Student</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f0ede8;
+      font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+      color: #2c2b28;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .portfolio {
+      max-width: 1000px;
+      width: 100%;
+      background-color: #ffffff;
+      border: 2px solid #b3a99c;
+      box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.08);
+      padding: 2rem 2.2rem;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: #1e3a3f;
+      margin-bottom: 0.2rem;
+      border-bottom: 4px solid #b3a99c;
+      padding-bottom: 0.5rem;
+      display: inline-block;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: #1e3a3f;
+      margin: 2rem 0 1rem 0;
+      border-left: 6px solid #b3a99c;
+      padding-left: 1rem;
+      background-color: #f8f6f3;
+      padding: 0.5rem 1rem;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #3b4f52;
+      margin-bottom: 0.25rem;
+    }
+
+    .subhead {
+      font-size: 1.2rem;
+      color: #5e5b55;
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+    }
+
+    a {
+      color: #1e3a3f;
+      text-decoration: underline;
+      text-decoration-color: #b3a99c;
+      text-underline-offset: 4px;
+    }
+
+    a:hover {
+      background-color: #f0ede8;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+    }
+
+    .intro {
+      flex: 2;
+      min-width: 250px;
+    }
+
+    .badge {
+      background-color: #e7e2da;
+      border: 1px solid #b3a99c;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #1e3a3f;
+      white-space: nowrap;
+      align-self: flex-start;
+      box-shadow: 3px 3px 0 #b3a99c;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 1.2rem 0 1rem 0;
+      padding: 0.8rem 0;
+      border-top: 1px dashed #b3a99c;
+      border-bottom: 1px dashed #b3a99c;
+      font-size: 0.95rem;
+    }
+
+    .contact-row span {
+      background-color: #f8f6f3;
+      padding: 0.2rem 0.8rem;
+      border: 1px solid #d6cfc4;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1rem;
+      list-style: none;
+      margin: 0.8rem 0 1rem 0;
+      padding: 0.5rem 0;
+    }
+
+    .skills-list li {
+      background-color: #e7e2da;
+      padding: 0.3rem 1rem;
+      border: 1px solid #b3a99c;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+      margin: 1.2rem 0 1rem 0;
+    }
+
+    .project-card {
+      background-color: #fefefe;
+      border: 2px solid #b3a99c;
+      padding: 1.5rem 1.2rem;
+      box-shadow: 5px 5px 0 #d6cfc4;
+      transition: 0.1s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      box-shadow: 8px 8px 0 #b3a99c;
+      transform: translate(-2px, -2px);
+    }
+
+    .project-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #1e3a3f;
+      margin-bottom: 0.4rem;
+      border-bottom: 2px dotted #b3a99c;
+      padding-bottom: 0.3rem;
+    }
+
+    .project-tech {
+      font-size: 0.85rem;
+      color: #5e5b55;
+      margin-bottom: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      background: #f0ede8;
+      display: inline-block;
+      padding: 0.15rem 0.7rem;
+      border: 1px solid #b3a99c;
+    }
+
+    .project-desc {
+      font-size: 0.98rem;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .project-link {
+      margin-top: auto;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border-top: 1px solid #b3a99c;
+      padding-top: 0.7rem;
+      text-align: right;
+    }
+
+    .exp-item {
+      background-color: #f8f6f3;
+      border-left: 6px solid #b3a99c;
+      padding: 1.2rem 1.5rem;
+      margin: 1.2rem 0;
+    }
+
+    .exp-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #1e3a3f;
+    }
+
+    .exp-meta {
+      font-size: 0.95rem;
+      color: #5e5b55;
+      margin: 0.2rem 0 0.8rem 0;
+      font-style: italic;
+    }
+
+    .footer-note {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid #b3a99c;
+      font-size: 0.9rem;
+      color: #5e5b55;
+      text-align: center;
+    }
+
+    hr {
+      border: none;
+      border-top: 2px solid #b3a99c;
+      margin: 1.5rem 0;
+    }
+
+    @media (max-width: 600px) {
+      .portfolio {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 2.2rem;
+      }
+      .header {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="portfolio">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="intro">
+        <h1>Darren Lincoln</h1>
+        <p class="subhead">Mahasiswa Teknik Komputer · Mobile &amp; Embedded Systems · Deep Learning</p>
+        <div class="contact-row">
+          <span>📧 darkaylin0507@gmail.com</span>
+          <span>📱 +62 878-8675-9587</span>
+          <span>📍 Jakarta Utara, Indonesia</span>
+        </div>
+      </div>
+      <div class="badge">🎓 UMN · 2023–2028</div>
+    </div>
+
+    <!-- BIO -->
+    <p style="margin: 1rem 0 1.8rem 0; font-size: 1.05rem;">
+      Mahasiswa Teknik Komputer di Universitas Multimedia Nusantara dengan minat pada pengembangan mobile, 
+      embedded systems, dan riset deep learning. Aktif dalam proyek teknologi dan organisasi, 
+      dengan pengalaman membangun aplikasi Android dan pipeline machine learning end-to-end.
+    </p>
+
+    <!-- SKILLS -->
+    <h2>⚙️ Keterampilan Teknis</h2>
+    <ul class="skills-list">
+      <li>Kotlin &amp; Jetpack Compose</li>
+      <li>Android (MVVM)</li>
+      <li>Supabase</li>
+      <li>C++ &amp; Arduino</li>
+      <li>PyTorch</li>
+      <li>Deep Learning</li>
+      <li>NLP (IndoBERT)</li>
+      <li>Python</li>
+      <li>Git &amp; GitHub</li>
+      <li>SQL / openGauss</li>
+    </ul>
+
+    <!-- PROJECTS -->
+    <h2>📁 Proyek</h2>
+    <div class="project-grid">
+
+      <div class="project-card">
+        <div class="project-title">RemindSphere</div>
+        <div class="project-tech">Kotlin · Jetpack Compose · MVVM · Supabase</div>
+        <p class="project-desc">
+          Aplikasi pengingat pribadi berbasis Android dengan exact alarm, geofence, dan manajemen catatan. 
+          Fitur: CRUD notes, offline-first sync, notifikasi interaktif, dan UI Material 3.
+        </p>
+        <div class="project-link"><a href="https://github.com/Coppelpong/RemindSphere">GitHub →</a></div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title">IHSG Forecasting</div>
+        <div class="project-tech">PyTorch · GRU · IndoBERT · Cross-Attention</div>
+        <p class="project-desc">
+          Riset prediksi IHSG dengan GRU-Based Multimodal Cross-Attention dan IndoBERT. 
+          Pipeline end-to-end: 19 fitur teknis, sentimen IndoBERT, 5-fold TimeSeriesSplit. 
+          MAPE 1,78% setelah Dynamic Calibration.
+        </p>
+        <div class="project-link"><span>Manuscript (belum dipublikasi)</span></div>
+      </div>
+
+    </div>
+
+    <!-- ORGANISASI -->
+    <h2>💼 Pengalaman Organisasi</h2>
+
+    <div class="exp-item">
+      <div class="exp-title">Student Welfare Staff</div>
+      <div class="exp-meta">Association of Computer Engineering Students (ACES) · Jan 2024 – Dec 2024</div>
+      <p>
+        Memfasilitasi dan mengorganisir kegiatan kesejahteraan mahasiswa Teknik Komputer UMN. 
+        Mengembangkan program dukungan mahasiswa untuk lingkungan kampus yang positif dan inklusif. 
+        Berpartisipasi dalam 4 rapat koordinasi mingguan untuk persiapan Campus Open House ACES.
+      </p>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-title">Member</div>
+      <div class="exp-meta">UMN Robotic Club (URC) · Sep 2023 – Jun 2024</div>
+      <p>
+        Anggota aktif selama 10 bulan dalam lokakarya praktik dan proyek teknik kolaboratif. 
+        Merancang dan merakit prototipe mikrokontroler berbasis Arduino menggunakan C++.
+      </p>
+    </div>
+
+    <!-- PENDIDIKAN -->
+    <h2>🎓 Pendidikan</h2>
+    <div style="background: #f8f6f3; padding: 1.2rem 1.5rem; border: 1px solid #b3a99c;">
+      <p style="font-weight: 600; font-size: 1.1rem;">Sarjana Teknik Komputer (S1)</p>
+      <p style="font-size: 0.95rem; color: #5e5b55;">Universitas Multimedia Nusantara · 2023 – 2028</p>
+      <p style="font-size: 0.95rem; margin-top: 0.4rem;">IPK: 3.00/4.00</p>
+    </div>
+
+    <!-- SERTIFIKASI -->
+    <h2>📜 Sertifikasi</h2>
+    <div style="background: #f8f6f3; padding: 1.2rem 1.5rem; border: 1px solid #b3a99c;">
+      <p style="font-weight: 600;">HCIA-openGauss V1.0 Course</p>
+      <p style="font-size: 0.95rem; color: #5e5b55;">Huawei ICT Academy · Certificate of Completion</p>
+      <p style="font-size: 0.95rem; margin-top: 0.4rem;">
+        Relational database fundamentals, SQL, dan openGauss database administration.
+      </p>
+    </div>
+
+    <!-- KONTAK -->
+    <div style="margin-top: 2rem; background: #f0ede8; padding: 1rem 1.5rem; border-left: 6px solid #b3a99c;">
+      <p style="font-weight: 600; font-size: 1rem; margin-bottom: 0.2rem;">📬 Terhubung</p>
+      <p style="font-size: 0.95rem;">
+        <a href="https://www.linkedin.com/in/darren-lincoln-06820328a/">LinkedIn</a> · 
+        <a href="https://github.com/Coppelpong">GitHub</a> · 
+        <a href="mailto:darkaylin0507@gmail.com">darkaylin0507@gmail.com</a>
+      </p>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer-note">
+      © 2025 Darren Lincoln — HTML &amp; CSS murni, tanpa framework.
+    </div>
+
+  </div>
+</body>
+</html>
